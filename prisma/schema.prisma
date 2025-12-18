@@ -1,0 +1,59 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model sexos {
+  sexo_id  Int     @id @default(autoincrement())
+  nombre   String?
+
+  asistentes asistentes[]
+
+  @@map("sexos")
+}
+
+model grados {
+  grado_id Int     @id @default(autoincrement())
+  nombre   String?
+  abrev    String?
+
+  asistentes asistentes[]
+
+  @@map("grados")
+}
+
+model asistentes {
+  asistente_id Int     @id @default(autoincrement())
+  grado        Int
+  empleo       String?
+  nombre       String?
+  ap           String?
+  am           String?
+  sexo         Int
+  lugar        String?
+
+  gradoRef grados @relation(fields: [grado], references: [grado_id])
+  sexoRef  sexos  @relation(fields: [sexo], references: [sexo_id])
+  eventos  eventos[]
+
+  @@index([grado])
+  @@index([sexo])
+  @@map("asistentes")
+}
+
+model eventos {
+  evento_id     Int     @id @default(autoincrement())
+  evento_nombre String?
+  presente      Boolean @default(false)
+  declino       Boolean @default(false)
+  asistente_id  Int
+
+  asistente asistentes @relation(fields: [asistente_id], references: [asistente_id])
+
+  @@index([asistente_id])
+  @@map("eventos")
+}

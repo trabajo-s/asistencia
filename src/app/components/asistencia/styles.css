@@ -1,0 +1,333 @@
+/* src/app/components/asistencia/styles.css */
+:root{
+  --bg1:#0b1220; --bg2:#0a172a;
+  --hdr:#0f4f66; --hdr2:#0b3f52;
+  --txt:#e7f2ff; --mut:#b7d1e6;
+  --line:rgba(255,255,255,.12);
+  --shadow: 0 18px 50px rgba(0,0,0,.35);
+  --radius: 18px;
+
+  --good:#1fbf65; --warn:#ffd84d; --info:#2dd4bf;
+}
+
+/* Layout */
+.as-wrap{ max-width:1400px; margin:0 auto; padding:18px 14px 28px; }
+.as-top{ display:grid; grid-template-columns: 1.1fr 1fr; gap:14px; align-items:stretch; }
+@media (max-width: 900px){ .as-top{ grid-template-columns:1fr; } }
+
+/* Card BUSCAR */
+.as-searchCard{
+  background: rgba(15,79,102,.22);
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.as-searchLabel{
+  padding: 14px 14px 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(45,212,191,.18), transparent);
+  border-bottom:1px solid var(--line);
+}
+
+/* === BUSCAR: grid + tamaños uniformes === */
+.as-searchRow{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap:12px;
+  align-items: stretch;
+  padding: 12px 12px 14px;
+}
+
+/* Todos los controles con altura similar */
+.as-searchRow .as-input,
+.as-searchRow .as-btn,
+.as-searchRow .as-pill,
+.as-searchRow select{
+  height: 52px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+/* Inputs / Select */
+.as-input,
+.as-searchRow select{
+  width:100%;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color: var(--txt);
+  padding: 0 14px;
+  font-size: 16px;
+  outline:none;
+}
+.as-input::placeholder{ color: rgba(231,242,255,.55); }
+
+/* Botones */
+.as-btn{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.10);
+  color: var(--txt);
+  padding: 0 14px;
+  border-radius: 16px;
+  font-weight: 650;
+  cursor:pointer;
+  user-select:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.as-btn:hover{ background: rgba(255,255,255,.14); }
+.as-btn-danger{
+  background: rgba(239,68,68,.14);
+  border-color: rgba(239,68,68,.22);
+}
+.as-btn-danger:hover{ background: rgba(239,68,68,.20); }
+
+/* Pills */
+.as-pill{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 0 14px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  font-size: 13px;
+  color: rgba(231,242,255,.92);
+  user-select:none;
+  cursor:pointer;
+  text-align:center;
+}
+.as-pill-on-present{ background: rgba(34,197,94,.22); }
+.as-pill-on-pending{ background: rgba(253,224,71,.25); }
+.as-pill-on-decline{ background: rgba(239,68,68,.22); }
+
+/* Cards stats */
+.as-stats{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; }
+.as-stat{
+  display:flex; flex-direction:column;
+  border-radius: var(--radius);
+  border:1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  min-height:120px;
+  background: rgba(255,255,255,.06);
+}
+.as-stat .cap{
+  padding: 12px 12px 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing:.6px;
+  border-bottom:1px solid rgba(0,0,0,.12);
+  color: rgba(8,20,35,.92);
+}
+.as-stat .val{
+  flex:1;
+  display:flex; align-items:center; justify-content:center;
+  padding: 16px 12px 12px;
+  font-size: 44px;
+  font-weight: 900;
+  text-align:center;
+  color: var(--txt);
+}
+
+/* Cap colors */
+.as-cap-total{ background:#56fb24; }
+.as-cap-present{ background:#22c55e; }
+.as-cap-pending{ background:#fde047; }
+.as-cap-decline{
+  background: linear-gradient(180deg, rgba(255,70,70,0.95), rgba(200,30,30,0.95));
+  color: #140707;
+}
+
+/* === Subcards H/M === */
+.as-subWrap{
+  padding: 0 12px 12px;
+  display:grid;
+  gap: 8px;
+}
+.as-subChip{
+  position: relative;
+  border-radius: 12px;
+  padding: 8px 10px 8px 12px;
+  background: rgba(255,255,255,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.as-subChip::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width: 6px;
+  border-radius: 12px 0 0 12px;
+  opacity: 0.95;
+}
+.as-sub-h::before{ background: #2ea8ff; } /* HOMBRE */
+.as-sub-m::before{ background: #b86bff; } /* MUJER */
+.as-subChip b{ font-size: 13px; }
+
+/* Tabla wrapper */
+.as-tableCard{
+  margin-top:14px;
+  border-radius: var(--radius);
+  border:1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  background: rgba(11,63,82,.12);
+}
+.as-tableHead{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+}
+.as-meta{ font-size:13px; color: rgba(231,242,255,.75); }
+
+.as-scroll{ overflow:auto; max-height:72vh; }
+
+/* Tabla */
+.as-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font-size:14px;
+}
+.as-table tbody td{ vertical-align: middle; }
+.as-table tbody tr{ border-bottom: 1px solid rgba(255,255,255,.10); }
+
+.as-th{
+  background: linear-gradient(180deg, var(--hdr), var(--hdr2));
+  color: var(--txt);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  font-size: 12px;
+  padding: 11px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.as-td{
+  padding: 10px 10px;
+  vertical-align: middle;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Todos los textos uppercase en tabla */
+.as-table th,
+.as-table td{
+  text-transform: uppercase;
+}
+
+.as-tr:hover{ background: rgba(255,255,255,.06); }
+.as-tr-present{ background: rgba(34,197,94,.14); }
+.as-tr-decline{ background: rgba(239,68,68,.12); }
+
+/* Column widths (ajustadas a tu tabla actual) */
+.col-grado{ width: 130px; }
+.col-empleo{ width: 120px; }
+.col-nombre{ width: 150px; }
+.col-ap{ width: 170px; }
+.col-am{ width: 180px; }
+.col-lugar{ width: 90px; text-align:center; }   /* LUGAR centrado */
+.col-as{ width: 120px; text-align:center; }      /* PRESENTE */
+.col-dec{ width: 120px; text-align:center; }     /* DECLINO */
+
+/* Toggle */
+.as-toggle{
+  --w: 56px; --h: 30px;
+  position:relative;
+  display:inline-block;
+  width: var(--w);
+  height: var(--h);
+}
+.as-toggle input{ display:none; }
+.as-track{
+  position:absolute; inset:0;
+  border-radius:999px;
+  background: rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.18);
+  transition: .18s ease;
+}
+.as-knob{
+  position:absolute;
+  top:3px; left:3px;
+  width: calc(var(--h) - 6px);
+  height: calc(var(--h) - 6px);
+  border-radius:999px;
+  background: rgba(231,242,255,.95);
+  transition: .18s ease;
+  box-shadow: 0 10px 22px rgba(0,0,0,.28);
+}
+.as-toggle input:checked + .as-track{
+  background: rgba(34,197,94,.55);
+  border-color: rgba(34,197,94,.65);
+}
+.as-toggle input:checked + .as-track .as-knob{
+  transform: translateX(calc(var(--w) - var(--h)));
+  background: #061526;
+}
+
+/* Mobile tweaks */
+@media (max-width: 680px){
+  .col-as, .col-dec{ width: 110px; }
+}
+
+/* Toast */
+.as-toast{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 10px 12px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.35);
+  color: rgba(231,242,255,.95);
+  display:none;
+  max-width: min(92vw, 560px);
+  box-shadow: var(--shadow);
+  z-index: 50;
+  font-size: 13px;
+}
+.as-toast.on{ display:block; }
+
+/* === MOBILE: reacomodar cards (stats) === */
+@media (max-width: 680px){
+  /* cards en 2 columnas */
+  .as-stats{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* que no queden demasiado altas */
+  .as-stat{
+    min-height: 110px;
+  }
+
+  .as-stat .val{
+    font-size: 38px;
+    padding: 14px 10px 10px;
+  }
+
+  /* subcards más compactas */
+  .as-subWrap{
+    padding: 0 10px 10px;
+    gap: 6px;
+  }
+  .as-subChip{
+    padding: 7px 9px 7px 12px;
+    font-size: 11px;
+  }
+}
